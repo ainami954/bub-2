@@ -1,0 +1,164 @@
+:root {
+  --cream: #F3EBDD;
+  --paper: #FAF5EC;
+  --red: #A93B28;
+  --red-dark: #862C1D;
+  --mustard: #D9A441;
+  --navy: #22313F;
+  --ink: #241F1C;
+  --ink-2: #4A423C;
+  --rule: #D8CCB8;
+  --sign: "Alfa Slab One", "Dela Gothic One", serif;
+  --label: "Oswald", "Zen Kaku Gothic New", sans-serif;
+  --jp-display: "Dela Gothic One", "Hiragino Kaku Gothic ProN", sans-serif;
+  --jp: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--jp); font-size: 16px; line-height: 1.85; font-feature-settings: "palt" 1; }
+a { color: var(--red); }
+a:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
+.tbd { display: inline-block; padding: 0 .5em; border: 1px dashed var(--red); background: #FFF4EE; color: var(--red-dark); font-size: .82em; font-weight: 700; border-radius: 3px; line-height: 1.7; }
+
+.sample-bar { background: var(--ink); color: #FFFFFF; font-size: 12.5px; line-height: 1.7; text-align: center; padding: 8px 16px; }
+
+/* ヘッダー */
+.top { position: relative; z-index: 10; background: var(--navy); color: var(--cream); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; max-width: 1080px; margin: 0 auto; }
+.top-logo { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; }
+.top-logo img { display: block; }
+.top-logo-character { height: 64px; width: auto; flex-shrink: 0; }
+/* ロゴ画像は上下に透明な余白が多いので、文字の帯だけを切り出して表示 */
+.top-logo-text { height: 36px; width: auto; max-width: 100%; aspect-ratio: 2169 / 300; object-fit: cover; }
+.top nav { display: flex; gap: 4px 22px; flex-wrap: wrap; font-family: var(--label); font-size: 15px; letter-spacing: .12em; }
+.top nav a { color: var(--cream); text-decoration: none; padding: 6px 0; }
+.top nav a:hover { color: var(--mustard); }
+
+/* ハンバーガーメニューのボタン（スマートフォン幅だけ表示） */
+.menu-toggle { display: none; flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; }
+.menu-toggle-bar { position: absolute; left: 10px; width: 24px; height: 2px; background: var(--cream); border-radius: 1px; transition: transform .25s, opacity .2s; }
+.menu-toggle-bar:nth-child(1) { top: 14px; }
+.menu-toggle-bar:nth-child(2) { top: 21px; }
+.menu-toggle-bar:nth-child(3) { top: 28px; }
+/* 開いているときは × に変える */
+.is-menu-open .menu-toggle-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.is-menu-open .menu-toggle-bar:nth-child(2) { opacity: 0; }
+.is-menu-open .menu-toggle-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.menu-toggle:focus-visible { outline: 2px solid var(--mustard); outline-offset: 2px; }
+
+@media (max-width: 767px) {
+  .top .wrap { padding: 10px 16px; }
+  .top-logo-character { height: 52px; }
+  .top-logo-text { height: 28px; }
+  .menu-toggle { display: block; }
+  /* メニューはヘッダーの下に開くパネル */
+  .top nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--navy); border-top: 1px solid rgba(243,235,221,.2); box-shadow: 0 10px 20px rgba(0,0,0,.25); font-size: 16px; }
+  .top.is-menu-open nav { display: flex; }
+  .top nav a { padding: 16px 20px; border-bottom: 1px solid rgba(243,235,221,.12); }
+}
+
+/* トタンの壁のヒーロー */
+.hero {
+  position: relative; padding: 56px 20px 72px;
+  /* トタンの壁の写真。読み込み前や読み込めないときは近いグレーを表示 */
+  background: #C9CDD1 url("images/galvanized_iron_02_200kb.webp") center / cover no-repeat;
+  border-bottom: 6px solid var(--red);
+}
+.hero-inner { max-width: 1080px; margin: 0 auto; display: grid; gap: 36px; align-items: center; }
+@media (min-width: 880px) { .hero-inner { grid-template-columns: 1.15fr 1fr; } }
+
+.sign { text-align: center; }
+.sign-name { margin: 0; line-height: 0; }
+.sign-name img { display: block; width: 100%; height: auto; filter: drop-shadow(6px 6px 0 rgba(36,31,28,.85)); }
+
+/* レターボード */
+.board {
+  /* レターボード画像を枠ごと使う。四隅と枠は太さを保ち、中の黒い面だけを伸ばす */
+  border: 28px solid transparent;
+  border-image: url("images/letter_board_transparent.webp") 172 fill / 28px stretch;
+  padding: 10px 8px 6px; color: #F4F1EA; text-align: center;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,.25));
+}
+/* 文字を板に差したプラスチックの文字のように立体的に見せる（上の光・右下の厚み・板に落ちる影） */
+.board-row { font-family: var(--label); font-weight: 600; letter-spacing: .18em; line-height: 1.5; text-transform: uppercase;
+  text-shadow: 0 -1px 0 rgba(255,255,255,.35), 1px 1px 0 rgba(0,0,0,.6), 2px 2px 0 rgba(0,0,0,.45), 3px 4px 6px rgba(0,0,0,.65); }
+.board-row.l { font-size: clamp(26px, 5vw, 36px); }
+.board-row.m { font-size: clamp(18px, 3.4vw, 22px); color: #FFFFFF; }
+.board-row.s { font-size: 15px; color: var(--mustard); }
+.board-jp { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,.3); font-size: 14.5px; line-height: 1.8; color: #E9E4DA; letter-spacing: .02em; text-shadow: 1px 1px 0 rgba(0,0,0,.6), 2px 3px 4px rgba(0,0,0,.55); }
+
+/* セクション共通 */
+.section { padding: 76px 20px; }
+.section.cream { background: var(--cream); }
+.wrap-in { max-width: 1000px; margin: 0 auto; }
+.head { margin-bottom: 36px; text-align: center; }
+.head-en { margin: 0; font-family: var(--sign); font-size: clamp(30px, 6vw, 44px); color: var(--red); line-height: 1.1; letter-spacing: .02em; }
+.head-jp { margin: 8px 0 0; font-family: var(--jp-display); font-weight: 400; font-size: clamp(18px, 3.4vw, 22px); color: var(--ink); letter-spacing: .08em; }
+
+.photo-slot { display: flex; align-items: center; justify-content: center; text-align: center; background: repeating-linear-gradient(135deg, #E9DFCD 0 14px, #E2D6C1 14px 28px); color: #7A6A55; font-size: 13.5px; line-height: 1.6; padding: 16px; border: 2px dashed #C2AE90; }
+
+/* お店のこと */
+.about { display: grid; gap: 32px; align-items: center; }
+@media (min-width: 800px) { .about { grid-template-columns: 1fr 1.1fr; gap: 48px; } }
+.about .photo-slot { aspect-ratio: 4 / 3; }
+.about p { margin: 0 0 1em; text-wrap: pretty; }
+.about .lead { font-family: var(--jp-display); font-size: clamp(20px, 3.6vw, 26px); line-height: 1.7; letter-spacing: .04em; color: var(--ink); }
+
+/* メニュー */
+.menu { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+.item { background: #FFFFFF; border: 3px solid var(--ink); display: flex; flex-direction: column; }
+.item .photo-slot { aspect-ratio: 4 / 3; border: 0; border-bottom: 3px solid var(--ink); }
+/* 写真はプレースホルダーと同じ 4:3 の枠に、はみ出す部分を切り取って収める */
+.item-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 3px solid var(--ink); }
+/* 縦長の写真は上寄りを見せて、上のパンが切れすぎないようにする */
+.item-photo-upper { object-position: 50% 30%; }
+/* 細長い写真は、上のパンからベリーソース・チーズ・パテまでが入る位置を見せる */
+.item-photo-berry { object-position: 50% 40%; }
+.item-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
+/* リボン画像は上下に透明な余白が多いので、リボン部分だけを切り出して表示 */
+.item-ribbon { align-self: flex-start; display: block; height: 28px; width: auto; aspect-ratio: 1254 / 280; object-fit: cover; }
+.item h3 { margin: 0; font-family: var(--jp-display); font-weight: 400; font-size: 20px; letter-spacing: .04em; line-height: 1.5; line-break: strict; text-wrap: balance; }
+.item p { margin: 0; font-size: 14.5px; color: var(--ink-2); flex-grow: 1; }
+.price { font-family: var(--label); font-weight: 600; font-size: 22px; color: var(--red); letter-spacing: .04em; }
+.nb { display: inline-block; }
+.set { font-family: var(--label); font-size: 14.5px; letter-spacing: .04em; color: var(--ink-2); }
+.menu-note { margin: 22px 0 0; text-align: center; font-size: 14px; color: var(--ink-2); }
+
+/* 新店舗 */
+.newstore { background: var(--navy); color: var(--cream); }
+.newstore .head-en { color: var(--mustard); }
+.newstore .head-jp { color: var(--cream); text-align: left; margin-top: 28px; }
+.ns-grid { display: grid; gap: 32px; align-items: center; }
+@media (min-width: 800px) { .ns-grid { grid-template-columns: 1fr 1fr; gap: 48px; } }
+/* スタンプ画像（傾きと枠は画像に含まれている） */
+.ns-badge { display: block; width: min(100%, 420px); height: auto; }
+.ns-grid p { margin: 18px 0 0; font-size: 16px; text-wrap: pretty; }
+.ns-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.ns-list li { padding: 12px 16px; border: 1px solid rgba(243,235,221,.35); font-size: 15px; }
+.ns-list strong { color: var(--mustard); font-family: var(--label); letter-spacing: .1em; margin-right: 8px; }
+.newstore .photo-slot { aspect-ratio: 4 / 3; background: repeating-linear-gradient(135deg, #2E4052 0 14px, #34485C 14px 28px); color: #C9D2DB; border-color: #4D6276; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 26px; font-family: var(--label); font-weight: 600; font-size: 16px; letter-spacing: .12em; text-decoration: none; border: 3px solid var(--ink); }
+.btn-ig { margin-top: 24px; background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.btn-ig:hover { background: var(--mustard); border-color: var(--mustard); color: var(--ink); }
+
+/* 店舗情報 */
+.info { display: grid; gap: 28px; }
+@media (min-width: 800px) { .info { grid-template-columns: 1.1fr 1fr; } }
+.info table { width: 100%; border-collapse: collapse; background: #FFFFFF; border: 3px solid var(--ink); font-size: 15px; }
+.info th, .info td { padding: 14px 16px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; line-height: 1.7; }
+.info tr:last-child th, .info tr:last-child td { border-bottom: 0; }
+.info th { width: 6.5em; font-family: var(--jp-display); font-weight: 400; color: var(--red); white-space: nowrap; }
+.map { display: flex; flex-direction: column; gap: 14px; }
+.map .photo-slot { aspect-ratio: 4 / 3; }
+.btn-map { background: var(--red); color: #FFFFFF; border-color: var(--red); align-self: flex-start; }
+.btn-map:hover { background: var(--red-dark); border-color: var(--red-dark); color: #FFFFFF; }
+
+.foot { background: var(--ink); color: var(--cream); text-align: center; padding: 40px 20px 46px; }
+.foot-logo { margin: 0; }
+/* ロゴ画像は上下に透明な余白が多いので、文字の帯だけを切り出して表示 */
+/* ロゴはページの先頭へ戻るリンク。クリックできるのはロゴの範囲だけにする */
+.foot-logo a { display: inline-block; vertical-align: top; transition: opacity .2s; }
+.foot-logo a:hover { opacity: .8; }
+.foot-logo img { display: block; margin: 0 auto; height: 28px; width: auto; max-width: 100%; aspect-ratio: 2169 / 300; object-fit: cover; }
+.foot p { margin: 8px 0 0; font-size: 13px; color: #CFC6B8; }
+.foot a { color: var(--mustard); }
